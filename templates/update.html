@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+ {{ super() }}
+<h2>Update Details</h2>
+<form action="{{ url_for('update', id=todo.id) }}" method="post">
+    <input name="title" value="{{ todo.title }}" required>
+    <input name="description" value="{{ todo.description }}" required>
+    <button>Update</button>
+</form>
+
+</body>
+</html>
+{% endblock %}

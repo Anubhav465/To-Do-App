@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+
+
+{% block content %}
+ {{ super() }}
+<h2>Task List</h2>
+
+<form action="/" method="post">
+    <input name="title" placeholder="New Task" required>
+    <input name="description" placeholder="description" required>
+     <input type="number" name="priority" min="1" max="3" placeholder="Priority (1-High, 2-Medium, 3-Low)" required>
+    
+    <button>Add Task</button>
+</form>
+
+<ul>
+    {% if alltodo|length == 0 %}
+        <p class="empty">No record</p>
+    {% else %}
+        {% for todo in alltodo %}
+            <li class="task">
+                <div class="task-info">
+                    <strong>{{ loop.index }}. {{ todo.title }}</strong>
+                    <span>{{ todo.description }}</span>
+                </div>
+                <a href="{{ url_for('taskpriority', id=todo.id) }}">
+                        
+                        {% if todo.taskpriority == 1 %}
+                            <span style="color:red">High</span>
+                        {% elif todo.taskpriority == 2 %}
+                            <span style="color:orange;">Medium</span>
+                        {% elif todo.taskpriority == 3 %}
+                             <span style="color:green;">Low</span>
+                        {% endif %}
+                    </a>
+
+                <div class="actions">
+                    <a href="{{ url_for('workpgs', id=todo.id) }}">
+                        {% if todo.workprogress == 1 %}
+                            <button class="update">pending</button>
+                        {% elif todo.workprogress == 2 %}
+                            <button class="update">progress</button>
+                        {% else %}
+                           <button class="update">done</button> 
+                        {% endif %}
+                    </a>
+                    <a href="{{ url_for('delete', id=todo.id) }}">
+                        <button class="delete">Delete</button>
+                    </a>
+                    <a href="{{ url_for('update', id=todo.id) }}">
+                        <button class="update">Update</button>
+                    </a>
+                </div>
+            </li>
+        {% endfor %}
+    {% endif %}
+</ul>
+
+<a class="logout" href="/logout">Logout</a>
+
+{% endblock %}

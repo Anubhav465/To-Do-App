@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>Task List</h2>
+    <form action="/" method="post"> <input name="title" placeholder="New Task"> <input name="description"
+            placeholder="description"> <button>Add Task</button> </form>
+    <ul> {% if alltodo|length==0 %} no record {% else %} {% for todo in alltodo %} <li>{{ loop.index}}</li>
+        <li>{{ todo.title }}</li>
+        <li>{{ todo.description }}</li> <a href="{{ url_for('delete', id=todo.id) }}"><button>Delete</button></a> {%
+        endfor %} {% endif %}
+    </ul> <a href="/logout">Logout</a>
+</body>
+
+</html>
